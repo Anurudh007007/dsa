@@ -6,6 +6,7 @@ public:
     int rows;
     int columns;
     int sides;
+    int lines;
 
     Patterns(int rows, int columns){
         this->rows = rows;
@@ -228,7 +229,7 @@ public:
         }
     }
 
-    void OddStarPyramid(){
+    void OddStarTriangle(){
         int row = (int(sides/2) + 1);
         for (int i=0; i <= row; i++){
             for (int j=1; j<=sides; j++){
@@ -244,7 +245,20 @@ public:
     }
 
     void StarPyramid(){
-        
+        int k = sides-1;
+        for (int i=1; i<=sides; i++){
+            for (int j=1; j<=(2*i-1); j++){
+                if (j>k){
+                    std::cout << "*";
+                }
+                else{
+                    std::cout << " ";
+                }
+
+            }
+            k -= 1;
+            std::cout << std::endl;
+        }
     }
 };
 
@@ -269,7 +283,7 @@ int main(){
     // square.StarTriangleFlipped();
     // square.NumberTriangleFlipped();
     // square.Rhombus();
-    square.OddStarPyramid();
-
+    // square.OddStarTriangle();
+    square.StarPyramid(); // Enter number of lines instead of sides
     return 0;
 }
